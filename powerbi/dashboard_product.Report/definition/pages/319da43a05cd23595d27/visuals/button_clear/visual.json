@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "button_clear",
   "position": {
     "x": 1590,
     "y": 128,
     "z": 3000,
-    "width": 298,
     "height": 96,
+    "width": 298,
     "tabOrder": 2000
   },
   "visual": {
@@ -209,6 +209,20 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pill'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]

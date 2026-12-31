@@ -91,6 +91,18 @@ Add an object to `data/raw/products.json`, up to 200 in total.
 - Use only values shown on the source page, and record it in `Source_URL`. Use `null` when a value is unavailable.
 - `Product_ID`, `Product_Name`, `Brand`, `Category` and `Source_URL` are required. `Price` is a number without a currency sign.
 
+## Information page
+
+The report has a second page, **Information**, with the team, developer and manager details. Switch pages with the tabs at the bottom. In Power BI Desktop, **Ctrl + click** an email address to write to it.
+
+To change its text or design, edit `src\build_information.py`, close Power BI Desktop and run:
+
+```powershell
+.\.venv\Scripts\python.exe src\build_information.py
+```
+
+It writes only the Information page, so the Product Viewer page is left as it is.
+
 ## Data and image rights
 
 Product data and image links come from [CC Computer Cambodia](https://cccomputerkh.com/). The images belong to their respective owners. Use them for this proof of concept only.
