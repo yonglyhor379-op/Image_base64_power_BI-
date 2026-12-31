@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "displayName": "Clear Selection",
+  "name": "bookmark_reset",
+  "options": {
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "319da43a05cd23595d27",
+    "sections": {
+      "319da43a05cd23595d27": {
+        "visualContainers": {
+          "slicer_product_id": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "remove": [
+                  {
+                    "object": "general",
+                    "property": "filter",
+                    "selector": {}
+                  }
+                ]
+              }
+            }
+          },
+          "slicer_product_name": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "remove": [
+                  {
+                    "object": "general",
+                    "property": "filter",
+                    "selector": {}
+                  }
+                ]
+              }
+            }
+          },
+          "table_products": {
+            "singleVisual": {
+              "visualType": "tableEx"
+            }
+          }
+        }
+      }
+    }
+  }
+}

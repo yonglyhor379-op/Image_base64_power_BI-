@@ -1,0 +1,284 @@
+table Product_Master
+	lineageTag: aec2a3b6-97a7-482b-a38b-f476e17812ac
+
+	measure 'Selected Product Name' =
+			SELECTEDVALUE(
+				Product_Master[Product_Name],
+				"Select a product"
+			)
+		lineageTag: f4c5914a-176b-422f-aedd-31d69d38f999
+
+	measure 'Selected Brand' =
+			SELECTEDVALUE(
+				Product_Master[Brand],
+				"Select a product"
+			)
+		lineageTag: 1d3e23c6-0e34-4a4a-b655-bdd3a38b63d0
+
+	measure 'Selected Category' =
+			SELECTEDVALUE(
+				Product_Master[Category],
+				"Select a product"
+			)
+		lineageTag: 7bd74a87-3fa1-4707-800d-2708e3ced1e8
+
+	measure 'Selected Price' =
+			SELECTEDVALUE(
+				Product_Master[Price]
+			)
+		formatString: \$#,0.00
+		lineageTag: 7a699d5c-2dca-4bfb-a676-2ca7eefd17dd
+
+	measure 'Price Display' =
+			VAR _Price = SELECTEDVALUE(Product_Master[Price])
+			VAR _Currency = SELECTEDVALUE(Product_Master[Currency])
+			RETURN
+				IF(
+					NOT HASONEVALUE(Product_Master[Product_ID]),
+					"—",
+					IF(
+						ISBLANK(_Price),
+						"Not available",
+						IF(
+							_Currency = "USD",
+							"$" & FORMAT(_Price, "#,##0.00"),
+							FORMAT(_Price, "#,##0.00") & " " & _Currency
+						)
+					)
+				)
+		lineageTag: c037f64e-a8a7-4473-af99-5b9b767c3f59
+
+	measure 'Selected Product Image' =
+			VAR _Picture = SELECTEDVALUE(Product_Master[Image_Base64])
+			RETURN
+				SWITCH(
+					TRUE(),
+					NOT HASONEVALUE(Product_Master[Product_ID]),
+					"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><g fill='none' stroke='%2394A3B8' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'><rect x='140' y='70' width='120' height='96' rx='10'/><path d='M150 150 L183 115 L206 138 L224 122 L250 150'/></g><circle cx='228' cy='96' r='9' fill='%2394A3B8'/><text x='200' y='210' text-anchor='middle' font-family='Segoe UI' font-size='18' fill='%23475569'>Select a product to see its image</text></svg>",
+					ISBLANK(_Picture),
+					"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><g fill='none' stroke='%2394A3B8' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'><rect x='140' y='70' width='120' height='96' rx='10'/><path d='M150 150 L183 115 L206 138 L224 122 L250 150'/></g><circle cx='228' cy='96' r='9' fill='%2394A3B8'/><text x='200' y='210' text-anchor='middle' font-family='Segoe UI' font-size='18' fill='%23475569'>Image not available</text></svg>",
+					_Picture
+				)
+		lineageTag: 35dffa6e-c16e-43d0-9207-86ae499bd05f
+		dataCategory: ImageUrl
+
+	measure 'Spec CPU' =
+			IF(
+				HASONEVALUE(Product_Master[Product_ID]),
+				COALESCE(SELECTEDVALUE(Product_Master[CPU]), "Not available"),
+				"—"
+			)
+		lineageTag: 23d8775e-d18e-4aa0-a3cc-63d34275a611
+
+	measure 'Spec RAM' =
+			IF(
+				HASONEVALUE(Product_Master[Product_ID]),
+				COALESCE(SELECTEDVALUE(Product_Master[RAM]), "Not available"),
+				"—"
+			)
+		lineageTag: 30aab7b1-8de9-42d1-a0dd-f5ae8e8fcb25
+
+	measure 'Spec Storage' =
+			IF(
+				HASONEVALUE(Product_Master[Product_ID]),
+				COALESCE(SELECTEDVALUE(Product_Master[Storage]), "Not available"),
+				"—"
+			)
+		lineageTag: 0e403249-04d6-466b-a101-82ac072255a9
+
+	measure 'Spec Display' =
+			IF(
+				HASONEVALUE(Product_Master[Product_ID]),
+				COALESCE(SELECTEDVALUE(Product_Master[Display]), "Not available"),
+				"—"
+			)
+		lineageTag: 7370fe5a-e4d9-4bba-b3c0-d5d98e24c8cb
+
+	measure 'Spec CPU Color' = IF([Spec CPU] IN {"Not available", "—"}, "#8A939C", "#20252B")
+		lineageTag: db037f3b-505e-497d-86cc-492011bc3a47
+
+	measure 'Spec RAM Color' = IF([Spec RAM] IN {"Not available", "—"}, "#8A939C", "#20252B")
+		lineageTag: eb7649a3-0cf6-48fc-8cb5-cc56cdce270b
+
+	measure 'Spec Storage Color' = IF([Spec Storage] IN {"Not available", "—"}, "#8A939C", "#20252B")
+		lineageTag: 759f63ca-4b38-42d9-80c3-b0d18052b192
+
+	measure 'Spec Display Color' = IF([Spec Display] IN {"Not available", "—"}, "#8A939C", "#20252B")
+		lineageTag: 46b1222a-d482-4eb8-8138-e79a5f3c257c
+
+	measure 'Row Highlight' = IF(COUNTROWS(ALLSELECTED(Product_Master[Product_ID])) = 1, "#CDEBD7")
+		lineageTag: a8124c37-9489-4d3d-b017-5f3aba6bc6cf
+
+	measure 'Product List Title' = "Product list  |  prices collected " & FORMAT(MAXX(ALL(Product_Master), Product_Master[Collected_On]), "d mmm yyyy")
+		lineageTag: b27e831e-7deb-48fe-9088-820308fbc5f7
+
+	column Product_ID
+		dataType: string
+		lineageTag: 59c7fa27-6d81-4b0b-a168-8f6ca37636c4
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 8f7cc034-747c-4cbd-ae50-ad71f8ce1c36
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 4b91de10-8d2c-4119-bf21-0ab8ee0a438c
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 23e64704-a866-4c2a-87d5-20b477444965
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 9ffddc48-87bd-4826-b0a5-61515ecdb1bf
+		summarizeBy: none
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = User
+
+	column Currency
+		dataType: string
+		lineageTag: c37b95fe-46a7-468e-bb88-53d82d5644ce
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPU
+		dataType: string
+		lineageTag: 1b08f2d9-6532-42ba-8b70-9da21d7b05ab
+		summarizeBy: none
+		sourceColumn: CPU
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAM
+		dataType: string
+		lineageTag: 0d286bc4-ea55-4583-b113-dd132e66fe78
+		summarizeBy: none
+		sourceColumn: RAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Storage
+		dataType: string
+		lineageTag: 753e00a2-faed-46cd-8974-613d587e951a
+		summarizeBy: none
+		sourceColumn: Storage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Display
+		dataType: string
+		lineageTag: 695514c8-a499-4054-9c7e-647bf59fa4ca
+		summarizeBy: none
+		sourceColumn: Display
+
+		annotation SummarizationSetBy = Automatic
+
+	column Image_Name
+		dataType: string
+		lineageTag: 4808f230-6f36-49c1-82fa-6a7d398d8924
+		summarizeBy: none
+		sourceColumn: Image_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Image_URL
+		dataType: string
+		lineageTag: 8e0df1e7-4def-435d-b37e-917869ccc668
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Image_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Image_Base64
+		dataType: string
+		lineageTag: c0e62661-5dac-4993-8b12-94c945895f7a
+		summarizeBy: none
+		sourceColumn: Image_Base64
+
+		annotation SummarizationSetBy = Automatic
+
+	column Image_Type
+		dataType: string
+		lineageTag: 7eb59804-6fc2-4d51-9aab-cae73f9f307d
+		summarizeBy: none
+		sourceColumn: Image_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Image_SVG_URL
+		dataType: string
+		lineageTag: b5457c3b-1f49-434e-883a-0a4eb182fef1
+		summarizeBy: none
+		sourceColumn: Image_SVG_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_URL
+		dataType: string
+		lineageTag: bfc9a592-4da8-42cd-ad5e-26999dc1675f
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Source_URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: e2841907-17ba-4a57-8361-2ca415e481c2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_Product_Code
+		dataType: string
+		lineageTag: 28af2389-bac8-42cd-9e5c-eee1f3000550
+		summarizeBy: none
+		sourceColumn: Source_Product_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Collected_On
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: df30ab79-bf95-425f-8223-3eb090e87540
+		summarizeBy: none
+		sourceColumn: Collected_On
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Product_Master = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(ProjectFolder & "\data\processed\Product_Image_Master.xlsx"), null, true),
+				  Master = Source{[Item = "Product_Master", Kind = "Table"]}[Data],
+				  Typed = Table.TransformColumnTypes(Master, {{"Product_ID", type text}, {"Product_Name", type text}, {"Brand", type text}, {"Category", type text}, {"Price", Currency.Type}, {"Currency", type text}, {"CPU", type text}, {"RAM", type text}, {"Storage", type text}, {"Display", type text}, {"Image_Name", type text}, {"Image_URL", type text}, {"Image_Base64", type text}, {"Image_Type", type text}, {"Image_SVG_URL", type text}, {"Source_URL", type text}, {"Description", type text}, {"Source_Product_Code", type text}, {"Collected_On", type date}}, "en-US")
+				in
+				  Typed
+
+	annotation PBI_ResultType = Table
+

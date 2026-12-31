@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "card_category",
+  "position": {
+    "x": 1230,
+    "y": 358,
+    "z": 7000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product_Master"
+                    }
+                  },
+                  "Property": "Selected Category"
+                }
+              },
+              "queryRef": "Product_Master.Selected Category",
+              "nativeQueryRef": "Selected Category",
+              "displayName": "Category"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Excel lock files
+~$*
+
+# Power BI local cache and per-user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Local secrets (none are required by this project)
+.env

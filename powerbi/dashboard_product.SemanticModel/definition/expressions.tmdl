@@ -1,0 +1,5 @@
+expression ProjectFolder = "D:\2027\Real_Project\PowerBI_Dynamic_Product_Image_Visualization" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9b2bd3bd-f81c-4d72-bb4d-e89bc7d855b9
+
+	annotation PBI_ResultType = Text
+
